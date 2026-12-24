@@ -1,0 +1,422 @@
+:root {
+      --ink: #25302a;
+      --cream: #fffaf2;
+      --green: #b9dfbd;
+      --pink: #ffc7dd;
+      --purple: #c9b4ef;
+      --yellow: #ffe58a;
+      --red: #f46f61;
+      --white: #ffffff;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+      color: var(--ink);
+      font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at 9% 12%, rgba(255, 229, 138, .65) 0 7%, transparent 7.2%),
+        linear-gradient(135deg, #edf8ed 0%, #fff7f7 48%, #f4effc 100%);
+    }
+
+    canvas {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .page {
+      position: relative;
+      z-index: 2;
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: minmax(0, 1.12fr) minmax(320px, .88fr);
+      align-items: center;
+      gap: clamp(24px, 6vw, 90px);
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: clamp(28px, 5vw, 64px);
+    }
+
+    .copy { max-width: 690px; }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+      padding: 9px 14px;
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      background: var(--yellow);
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      transform: rotate(-2deg);
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--red);
+      box-shadow: 0 0 0 4px rgba(244, 111, 97, .18);
+    }
+
+    h1 {
+      margin: 0;
+      max-width: 650px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(58px, 8vw, 112px);
+      line-height: .82;
+      letter-spacing: -.075em;
+    }
+
+    h1 span {
+      display: block;
+      color: var(--red);
+      margin: 10px 0 0 9%;
+      transform: rotate(-3deg);
+    }
+
+    .subtitle {
+      max-width: 520px;
+      margin: 28px 0 32px;
+      font-size: clamp(17px, 2vw, 21px);
+      line-height: 1.55;
+    }
+
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(72px, 108px));
+      gap: 10px;
+    }
+
+    .time-box {
+      aspect-ratio: 1;
+      display: grid;
+      place-content: center;
+      text-align: center;
+      border: 2px solid var(--ink);
+      border-radius: 22px;
+      background: rgba(255, 255, 255, .72);
+      box-shadow: 7px 7px 0 var(--ink);
+      transition: transform .2s ease;
+    }
+
+    .time-box:hover { transform: translateY(-5px) rotate(2deg); }
+    .time-box:nth-child(2) { background: var(--pink); }
+    .time-box:nth-child(3) { background: var(--purple); }
+    .time-box:nth-child(4) { background: var(--yellow); }
+
+    .time-box strong {
+      display: block;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(26px, 4vw, 46px);
+      line-height: 1;
+    }
+
+    .time-box span {
+      margin-top: 7px;
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .celebration {
+      position: relative;
+      min-height: 560px;
+      display: grid;
+      place-items: center;
+    }
+
+    .year-card {
+      position: relative;
+      width: min(100%, 440px);
+      aspect-ratio: 4 / 5;
+      display: grid;
+      place-items: center;
+      border: 3px solid var(--ink);
+      border-radius: 48% 48% 32px 32px;
+      background: var(--purple);
+      box-shadow: 16px 16px 0 var(--ink);
+      transform: rotate(3deg);
+      animation: float 5s ease-in-out infinite;
+    }
+
+    .year-card::before,
+    .year-card::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      border: 3px solid var(--ink);
+    }
+
+    .year-card::before {
+      width: 82%;
+      height: 70%;
+      border-radius: 50%;
+      background: var(--pink);
+      transform: rotate(-14deg) translate(-8%, -2%);
+    }
+
+    .year-card::after {
+      width: 64%;
+      height: 82%;
+      border-radius: 50%;
+      background: var(--green);
+      transform: rotate(15deg) translate(13%, 7%);
+    }
+
+    .year {
+      position: relative;
+      z-index: 3;
+      color: var(--ink);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(80px, 11vw, 150px);
+      font-weight: 900;
+      letter-spacing: -.09em;
+      text-align: center;
+      text-shadow: 6px 6px 0 var(--yellow);
+      transform: rotate(-3deg);
+    }
+
+    .spark {
+      position: absolute;
+      z-index: 5;
+      width: 30px;
+      height: 30px;
+      background: var(--yellow);
+      clip-path: polygon(50% 0, 61% 36%, 100% 50%, 61% 64%, 50% 100%, 39% 64%, 0 50%, 39% 36%);
+      animation: spin 4s linear infinite;
+    }
+
+    .spark-one { top: 8%; right: 4%; }
+    .spark-two { bottom: 16%; left: 1%; width: 42px; height: 42px; animation-duration: 6s; }
+
+    .celebration-buttons {
+      position: absolute;
+      z-index: 8;
+      bottom: 4%;
+      left: 50%;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      width: max-content;
+      max-width: 100%;
+      transform: translateX(-50%);
+    }
+
+    .celebration-buttons button {
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      padding: 12px 16px;
+      font: 900 13px "Trebuchet MS", sans-serif;
+      letter-spacing: .08em;
+      box-shadow: 6px 6px 0 var(--ink);
+      cursor: pointer;
+      transition: transform .15s ease, box-shadow .15s ease;
+    }
+
+    .celebrate-btn { background: var(--red); color: white; }
+    .puppy-btn { background: var(--green); color: var(--ink); }
+    .kitty-btn { background: var(--pink); color: var(--ink); }
+
+    .celebration-buttons button:hover {
+      box-shadow: 3px 3px 0 var(--ink);
+      transform: translate(3px, 3px);
+    }
+
+    .celebration-buttons button:focus-visible {
+      outline: 3px solid var(--ink);
+      outline-offset: 4px;
+    }
+
+    .contact-section {
+      position: relative;
+      z-index: 2;
+      padding: 24px clamp(16px, 5vw, 64px) 80px;
+    }
+
+    .contact-card {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: clamp(24px, 5vw, 48px);
+      border: 3px solid var(--ink);
+      border-radius: 32px;
+      background: rgba(255, 255, 255, .82);
+      box-shadow: 12px 12px 0 var(--ink);
+    }
+
+    .contact-card h2 {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(34px, 6vw, 54px);
+      letter-spacing: -.05em;
+    }
+
+    .contact-card > p {
+      margin: 12px 0 26px;
+      line-height: 1.6;
+    }
+
+    .contact-form {
+      display: grid;
+      gap: 16px;
+    }
+
+    .contact-form label {
+      display: grid;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      border: 2px solid var(--ink);
+      border-radius: 14px;
+      padding: 14px 16px;
+      color: var(--ink);
+      background: var(--cream);
+      font: 16px "Trebuchet MS", "Segoe UI", sans-serif;
+      letter-spacing: normal;
+      text-transform: none;
+    }
+
+    .contact-form textarea {
+      min-height: 150px;
+      resize: vertical;
+    }
+
+    .contact-form input:focus-visible,
+    .contact-form textarea:focus-visible {
+      outline: 3px solid var(--purple);
+      outline-offset: 3px;
+    }
+
+    .contact-form button {
+      justify-self: start;
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      padding: 14px 22px;
+      color: white;
+      background: var(--red);
+      box-shadow: 6px 6px 0 var(--ink);
+      font: 900 14px "Trebuchet MS", "Segoe UI", sans-serif;
+      letter-spacing: .06em;
+      cursor: pointer;
+      transition: transform .15s ease, box-shadow .15s ease;
+    }
+
+    .contact-form button:hover {
+      box-shadow: 3px 3px 0 var(--ink);
+      transform: translate(3px, 3px);
+    }
+
+    .contact-form button:focus-visible {
+      outline: 3px solid var(--ink);
+      outline-offset: 4px;
+    }
+
+    .blob {
+      position: fixed;
+      z-index: 1;
+      border: 2px solid var(--ink);
+      border-radius: 50%;
+      opacity: .7;
+      animation: drift 8s ease-in-out infinite;
+    }
+
+    .blob-one {
+      width: 110px;
+      height: 110px;
+      right: -35px;
+      top: 10%;
+      background: var(--yellow);
+    }
+
+    .blob-two {
+      width: 75px;
+      height: 75px;
+      left: 3%;
+      bottom: 6%;
+      background: var(--green);
+      animation-delay: -3s;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0) rotate(3deg); }
+      50% { transform: translateY(-14px) rotate(1deg); }
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    @keyframes drift {
+      0%, 100% { transform: translate(0, 0); }
+      50% { transform: translate(12px, -18px); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    @media (max-width: 850px) {
+      .page {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding-top: 42px;
+      }
+      .copy { margin: 0 auto; }
+      .eyebrow { margin-inline: auto; }
+      .subtitle { margin-inline: auto; }
+      .countdown { margin: 0 auto; max-width: 460px; }
+      .celebration { min-height: 590px; }
+      .year-card { max-width: 380px; }
+    }
+
+    @media (max-width: 480px) {
+      .page { padding: 32px 16px; gap: 18px; }
+      h1 { font-size: clamp(48px, 15vw, 68px); }
+      .subtitle { font-size: 17px; }
+      .countdown { grid-template-columns: repeat(4, 1fr); gap: 6px; }
+      .time-box { border-radius: 14px; box-shadow: 4px 4px 0 var(--ink); }
+      .celebration { min-height: 500px; }
+      .year-card { max-width: 250px; }
+      .celebration-buttons {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+        width: min(100%, 340px);
+        bottom: 8px;
+      }
+      .celebration-buttons button {
+        padding: 11px 8px;
+        font-size: 12px;
+        letter-spacing: .02em;
+        box-shadow: 4px 4px 0 var(--ink);
+      }
+      .celebrate-btn { grid-column: 1 / -1; }
+      .contact-section { padding-bottom: 52px; }
+      .contact-card { border-radius: 24px; box-shadow: 7px 7px 0 var(--ink); }
+      .contact-form button { justify-self: stretch; }
+    }

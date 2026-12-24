@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f6f1ff">
+  <link rel="stylesheet" href="style.css">
+  <title>Happy New Year</title>
+</head>
+<body>
+  <canvas id="confetti" aria-hidden="true"></canvas>
+  <div class="blob blob-one"></div>
+  <div class="blob blob-two"></div>
+
+  <main class="page">
+    <section class="copy" aria-labelledby="main-title">
+      <div class="eyebrow">A fresh start awaits</div>
+      <h1 id="main-title">Happy<span> coming New Year</span></h1>
+      <p class="subtitle">Wish you attained your goal, and to uni)</p>
+
+      <div class="countdown" aria-label="Countdown to New Year">
+        <div class="time-box"><strong id="days">00</strong><span>Days</span></div>
+        <div class="time-box"><strong id="hours">00</strong><span>Hours</span></div>
+        <div class="time-box"><strong id="minutes">00</strong><span>Mins</span></div>
+        <div class="time-box"><strong id="seconds">00</strong><span>Secs</span></div>
+      </div>
+    </section>
+
+    <section class="celebration" aria-label="New Year celebration">
+      <div class="year-card">
+        <div class="spark spark-one"></div>
+        <div class="spark spark-two"></div>
+        <div class="year" id="year">2027</div>
+      </div>
+      <div class="celebration-buttons" aria-label="Celebration effects">
+        <button class="celebrate-btn" id="celebrate" type="button">Click me ✦</button>
+        <button class="puppy-btn" id="puppy" type="button">Puppy: Click me 🐶</button>
+        <button class="kitty-btn" id="kitty" type="button">Kitty: Click me 🐱</button>
+      </div>
+    </section>
+  </main>
+
+  <section class="contact-section" aria-labelledby="contact-title">
+    <div class="contact-card">
+      <h2 id="contact-title">Send a little note ✉</h2>
+      <p>Got a thought to share? Leave your email and message, and I’ll get back to you.</p>
+      <form class="contact-form" action="https://formspree.io/f/mojpaaqo" method="POST">
+        <label for="email">Your email</label>
+        <input id="email" name="email" type="email" autocomplete="email" placeholder="example: ziba@gmail.com" required>
+
+        <label for="message">Your message</label>
+        <textarea id="message" name="message" placeholder="Write your message here..." required></textarea>
+
+        <button type="submit">Send message ✦</button>
+      </form>
+    </div>
+  </section>
+  <script src="script.js"></script>
+</body>
+</html>
