@@ -1,3 +1,4 @@
+alert("I did my best! hoho🎄");
 const canvas = document.getElementById("confetti");
     const ctx = canvas.getContext("2d");
     let pieces = [];
